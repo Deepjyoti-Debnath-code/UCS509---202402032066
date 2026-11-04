@@ -6,16 +6,28 @@ struct Node {
     struct Node* next;
 };
 
-int countNodes(struct Node* head) {
-    int count = 0;
-    struct Node* current = head;
+void findMinMax(struct Node* head) {
+    if (head == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    int min = head->data;
+    int max = head->data;
+    struct Node* current = head->next;
 
     while (current != NULL) {
-        count++;
+        if (current->data < min) {
+            min = current->data;
+        }
+        if (current->data > max) {
+            max = current->data;
+        }
         current = current->next;
     }
 
-    return count;
+    printf("Minimum element: %d\n", min);
+    printf("Maximum element: %d\n", max);
 }
 
 void push(struct Node** head_ref, int new_data) {
@@ -28,14 +40,13 @@ void push(struct Node** head_ref, int new_data) {
 int main() {
     struct Node* head = NULL;
 
-    push(&head, 50);
-    push(&head, 40);
-    push(&head, 30);
-    push(&head, 20);
-    push(&head, 10);
+    push(&head, 15);
+    push(&head, 42);
+    push(&head, 7);
+    push(&head, 89);
+    push(&head, 23);
 
-    int total_elements = countNodes(head);
-    printf("Number of elements in the linked list: %d\n", total_elements);
+    findMinMax(head);
 
     return 0;
 }
